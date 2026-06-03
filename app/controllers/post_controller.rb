@@ -1,5 +1,5 @@
 class PostController < ApplicationController
-
+	load_and_authorize_resource
 	before_action :authorize, except: [:index, :show]
 
 	def index
@@ -8,6 +8,7 @@ class PostController < ApplicationController
 	end
 
 	def show
+
 		post_id =params[:id]
 		@post = Post.find_by(id: post_id)
 		user_id = @post.user_id
@@ -35,8 +36,8 @@ class PostController < ApplicationController
 		post_id = params[:id]
 	    @post = Post.find_by(id: post_id)
 		if current_user.id != @post.user_id
-	       redirect_to login_path
-	       flash[:notice] = "Please sign in"
+	       redirect_to cities_path
+	       flash[:notice] = "request denied"
 	    end
     end 
 
@@ -44,8 +45,8 @@ class PostController < ApplicationController
         post_id = params[:id]
         @post = Post.find_by(id: post_id)
         if current_user.id != @post.user_id
-	       redirect_to login_path
-	       flash[:notice] = "Please sign in"
+	       redirect_to cities_path
+	       flash[:notice] = "request denied"
         else 
            @post.update(post_params)
            redirect_to show_post_path(@post)
@@ -58,8 +59,8 @@ class PostController < ApplicationController
 		user_id = params[:user_id]
 		user = User.find_by(id: user_id)
 		if current_user.id != post.user_id
-			redirect_to login_path
-    		flash[:notice] = "Please sign in"
+			redirect_to cities_path
+    		flash[:notice] = "request denied"
     	else
 			post.delete
 			redirect_to cities_path

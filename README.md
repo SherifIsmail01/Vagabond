@@ -6,7 +6,8 @@ Vagabond is an application that allows users to post and share reviews about aff
 
 * Ruby on Rails 
 * Bootstrap 
-* HTML/CSS 
+* HTML/CSS
+* Postgresql 
 
 # Existing Features 
 
@@ -20,4 +21,4 @@ Vagabond is an application that allows users to post and share reviews about aff
 * Ability to add new cities 
 * Leave comments on posts 
 * Error messages 
-* Make user profile more robust: ex. visits map, numbered posts, etc. 
+* Make user profile more robust: ex. visits map, numbered posts, etc. # Vagabond

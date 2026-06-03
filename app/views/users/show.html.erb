@@ -18,7 +18,7 @@
     <p id="post-content">Content: <%= link_to post.content.capitalize, show_post_path(post) %></p>
     <section id ="post-buttons">
       <article id="ed_post">
-      <%= link_to "Edit Post", edit_post_path(post) %>
+      <% if can? :update, @user %><%= link_to "Edit Post", edit_post_path(post) %><% end %>
       </article>
       <article id="del_post">
       <%= link_to "Delete Post",  show_post_path(post), method: :delete, data: {confirm: "Are you sure you want to delete this post?"} %>

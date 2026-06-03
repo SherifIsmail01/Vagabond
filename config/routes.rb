@@ -5,10 +5,10 @@ Rails.application.routes.draw do
 	post '/users', to: 'users#create'
 	get '/users/:id', to: 'users#show', as: 'user'
 	get 'users/:id/edit', to: 'users#edit', as: 'edit_user'
-	patch '/users/:id', to: 'users#update'
+	patch '/users/:id', to: 'users#update', as: 'update_user'
 	delete '/users/:id', to: 'users#destroy'
 
-	get '/cities', to: 'cities#index'
+	get '/cities', to: 'cities#index', as: 'cities'
 	get '/cities/:id', to: 'cities#show', as: 'city'
 
 	get '/cities/:id/post/new', to: 'post#new', as: 'new_post'

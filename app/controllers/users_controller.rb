@@ -1,4 +1,7 @@
 class UsersController < ApplicationController
+
+	before_action :authorize, except: [:index, :show, :new, :create]
+
 	def index 
 		@users = User.all
 	end 
@@ -8,7 +11,7 @@ class UsersController < ApplicationController
 	end 
 
 	def create
-		if user_params[:password].length >= 6
+		if 	user_params[:password].length >= 6
 			@user = User.create(user_params)
 			login (@user)
 			redirect_to @user
@@ -27,15 +30,12 @@ class UsersController < ApplicationController
 		@user = User.find_by(id: user_id)
 	end 
 
+
 	def update 
 		user_id = params[:id]
 		@user = User.find_by(id: user_id)
-		if @user.update(user_params)
-			redirect_to user_path(@user)
-		else 
-			@user_id = params[:id]
-			@user = User.find_by(id: user_id)
-		end 
+	 	@user.update(user_params)
+		redirect_to user_path(@user)
 	end 
 
 	def destroy
